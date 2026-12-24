@@ -1,0 +1,91 @@
+{
+  "host": {
+    "origin": "http://127.0.0.1:8080",
+    "network": "fill_the_truck",
+    "listen": { "host": "127.0.0.1", "port": 8080 }
+  },
+  "wholesaler": {
+    "id": "junction-wholesale",
+    "network": "junction_wholesale",
+    "name": "Junction Wholesale",
+    "blurb": "Dry goods by the case and sack. We drive out on Thursdays, Fridays and Saturdays, for full loads only.",
+    "color": "#22409a",
+    "origin": "http://localhost:8085",
+    "listen": { "host": "127.0.0.1", "port": 8085 }
+  },
+  "trickster": {
+    "id": "bargain-barn",
+    "network": "bargain_barn",
+    "name": "Bargain Barn",
+    "blurb": "A test shop that cheats on purpose, to show what the other sites do about it.",
+    "color": "#4a4f57",
+    "origin": "http://localhost:8086",
+    "listen": { "host": "127.0.0.1", "port": 8086 }
+  },
+  "shops": [
+    {
+      "id": "green-lane",
+      "network": "green_lane",
+      "name": "Green Lane Stores",
+      "blurb": "Staples, pulses and flour on the east side of town. Open 7 am to 9 pm.",
+      "color": "#1b7a4e",
+      "origin": "http://localhost:8081",
+      "listen": { "host": "127.0.0.1", "port": 8081 },
+      "rules": {
+        "needs": [{ "item": "dal", "cases": 2 }, { "item": "sugar", "cases": 3 }],
+        "days": ["fri", "sat"],
+        "maxSpend": 16000,
+        "minShops": 2,
+        "autoAgree": true
+      }
+    },
+    {
+      "id": "corner-stop",
+      "network": "corner_stop",
+      "name": "Corner Stop",
+      "blurb": "Tea, snacks and household goods beside the bus stand. Open 6 am to 11 pm.",
+      "color": "#b3205f",
+      "origin": "http://[::1]:8082",
+      "listen": { "host": "::1", "port": 8082 },
+      "rules": {
+        "needs": [{ "item": "tea", "cases": 4 }, { "item": "soap", "cases": 3 }],
+        "days": ["thu", "fri"],
+        "maxSpend": 15000,
+        "minShops": 2,
+        "autoAgree": true
+      }
+    },
+    {
+      "id": "hilltop-mart",
+      "network": "hilltop_mart",
+      "name": "Hilltop Mart",
+      "blurb": "Rice, oil and daily groceries at the top of the hill road. Open 8 am to 10 pm.",
+      "color": "#a34a00",
+      "origin": "http://localhost:8083",
+      "listen": { "host": "127.0.0.1", "port": 8083 },
+      "rules": {
+        "needs": [{ "item": "rice", "cases": 6 }, { "item": "oil", "cases": 6 }],
+        "days": ["fri", "sat"],
+        "maxSpend": 19000,
+        "minShops": 4,
+        "autoAgree": true
+      }
+    },
+    {
+      "id": "riverside-bakery",
+      "network": "riverside_bakery",
+      "name": "Riverside Bakery",
+      "blurb": "Bread, buns and biscuits baked by the bridge. Open 5 am to 8 pm.",
+      "color": "#6a3d9a",
+      "origin": "http://[::1]:8084",
+      "listen": { "host": "::1", "port": 8084 },
+      "rules": {
+        "needs": [{ "item": "flour", "cases": 12 }, { "item": "sugar", "cases": 2 }],
+        "days": ["thu", "sat"],
+        "maxSpend": 20000,
+        "minShops": 3,
+        "autoAgree": true
+      }
+    }
+  ]
+}

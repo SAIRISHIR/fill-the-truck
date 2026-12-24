@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{NAME}}</title>
+  <meta name="description" content="{{BLURB}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="wholesaler.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="sample"><div class="bar">Practice site with an invented wholesaler. Nothing here places a real order.</div></div>
+  <header class="shutter">
+    <div class="bar">
+      <h1>{{NAME}}</h1>
+      <p>{{BLURB}}</p>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="terms-heading">
+      <h2 id="terms-heading">When we drive out</h2>
+      <p id="terms" class="terms">Loading the delivery days</p>
+    </section>
+    <section aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Shared orders</h2>
+      <p id="room-note" class="note"></p>
+      <div id="orders"></div>
+      <p id="orders-message" class="message" role="status"></p>
+    </section>
+    <section aria-labelledby="prices-heading">
+      <h2 id="prices-heading">Price list</h2>
+      <table class="prices"><thead><tr><th scope="col">Item</th><th scope="col">Pack</th><th scope="col">Price</th></tr></thead><tbody id="prices"></tbody></table>
+    </section>
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask about prices and deliveries</h2>
+      <p>For example, "What would 5 sacks of flour cost?" On this page it can also tell you what to load for each shared order.</p>
+      <p class="assistant-note note">Your messages and this page's data, including its shared orders, go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. You can still use the page.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

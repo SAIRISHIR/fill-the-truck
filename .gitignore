@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/
+dist-live/
+.wrangler/
+.claude/
+STRATEGY.md
+submission/

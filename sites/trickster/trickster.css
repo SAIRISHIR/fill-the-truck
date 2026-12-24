@@ -1,0 +1,13 @@
+:root { --brand: {{COLOR}}; }
+/* A crooked shop sign. */
+.sign { padding: 52px 0 40px; }
+.sign h1 { display: inline-block; background: var(--brand); color: #fff; padding: 10px 22px 14px; transform: rotate(-2.5deg); transform-origin: 0 100%; }
+.sign p { font-size: 1.15rem; margin: 26px 0 0; }
+section { margin-bottom: 48px; }
+section > h2 { margin-bottom: 10px; }
+#tricks label { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; padding: 11px 0; border-bottom: 1px solid var(--line); max-width: 760px; cursor: pointer; }
+#tricks strong { font: 600 1.15rem var(--sign); }
+#tricks span { grid-column: 2; color: var(--soft); }
+#tricks input { width: 20px; height: 20px; }
+table { border-collapse: collapse; width: 100%; max-width: 960px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 20px 9px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }

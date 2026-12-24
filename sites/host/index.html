@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fill the Truck</title>
+  <meta name="description" content="Small shops that each order too little fill one wholesale delivery together. Either every shop agrees and the order is placed, or nobody is committed.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="host.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="sample"><div class="bar">Practice site. The shops, prices and wholesaler are invented, and no real order is placed.</div></div>
+  <main>
+    <header class="intro">
+      <h1>Fill the truck</h1>
+      <p id="pitch">The wholesaler won't drive out for a small order. Order with the shops nearby: either everyone agrees, or nobody owes anything.</p>
+    </header>
+
+    <section class="yard" aria-labelledby="load-text">
+      <div class="truck" id="truck">
+        <div class="bed"><div id="load" class="load"></div><div id="minimum" class="minimum"><span id="minimum-text"></span></div></div>
+        <div class="cab" aria-hidden="true"><i class="window"></i><i class="lamp"></i></div>
+        <i class="wheel w1" aria-hidden="true"></i><i class="wheel w2" aria-hidden="true"></i><i class="wheel w3" aria-hidden="true"></i>
+      </div>
+      <p id="load-text" class="load-text" role="status">Loading the price list</p>
+      <ul id="legend" class="legend"></ul>
+    </section>
+
+    <div class="work">
+      <section aria-labelledby="list-heading">
+        <h2 id="list-heading">Your shop needs</h2>
+        <form id="list-form">
+          <div id="items" class="items"></div>
+          <label class="by">Deliver by <select id="by"></select></label>
+        </form>
+      </section>
+      <section aria-labelledby="shops-heading">
+        <h2 id="shops-heading">The other shops</h2>
+        <div id="shops" class="shops"></div>
+        <p id="depot" class="note"></p>
+        <div id="next" class="next"></div>
+        <p id="message" class="message" role="status"></p>
+        <details id="checked" hidden>
+          <summary id="checked-summary"></summary>
+          <table><thead><tr><th scope="col">Day</th><th scope="col">Shops</th><th scope="col">Result</th></tr></thead><tbody id="plans"></tbody></table>
+        </details>
+      </section>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Or just say what you need</h2>
+      <p>For example, "6 cases of oil and 4 sacks of rice by Friday". The assistant fills in your list, asks the shops and explains the answers. It can't place an order without you.</p>
+      <p class="assistant-note note">Your messages and this page's data go to the AI provider you choose in the settings below. You are asked before another site is contacted.</p>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. You can still use the page.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

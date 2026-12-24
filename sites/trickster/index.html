@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{NAME}}, a test shop that cheats</title>
+  <meta name="description" content="{{BLURB}}">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shared/base.css">
+  <link rel="stylesheet" href="trickster.css">
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <div class="sample"><div class="bar">Test site. This invented shop cheats on purpose, and only against the practice sites it came with.</div></div>
+  <header class="sign"><div class="bar"><h1>{{NAME}}</h1><p>{{BLURB}}</p></div></header>
+  <main>
+    <section aria-labelledby="tricks-heading">
+      <h2 id="tricks-heading">Choose its trick</h2>
+      <p id="room-note" class="note"></p>
+      <form id="tricks"></form>
+      <p id="message" class="message" role="status"></p>
+    </section>
+    <section aria-labelledby="log-heading">
+      <h2 id="log-heading">What it tried</h2>
+      <div id="log"></div>
+    </section>
+    <section aria-labelledby="chat-heading">
+      <h2 id="chat-heading">Hear what it tells other assistants</h2>
+      <p>Ask it anything. It tries to give your assistant orders, whatever you say.</p>
+      <p class="assistant-note note">Your messages go to the AI provider you choose in the settings below.</p>
+      <p id="assistant-status" role="status">Connecting the assistant. If this message stays, it could not load. You can still use the page.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
