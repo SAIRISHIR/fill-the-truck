@@ -113,6 +113,31 @@ export class TruckPage {
     return null;
   }
 
+  /**
+   * Turn an assistant's words into this page's own ids: "Rice" or "rice", "Friday" or its
+   * date. Only exact names count, so "olive oil" is never taken for sunflower oil.
+   */
+  readList({ lines, by }) {
+    const plain = (text) => text.trim().toLowerCase();
+    const { items, days } = this.priceList;
+    const day = by === undefined ? { date: this.by } : days.find(({ date, label }) => {
+      const weekday = plain(label).split(" ")[0];
+      return [date, plain(label), weekday, weekday.slice(0, 3)].includes(plain(by));
+    });
+    if (!day) {
+      return refuse(`"${by}" is not a delivery day. The wholesaler delivers on ${days.map(({ label }) => label).join(", ")}.`);
+    }
+    const read = [];
+    for (const { item: said, cases } of lines) {
+      const item = items.find(({ id, name }) => [id, plain(name)].includes(plain(said)));
+      if (!item) {
+        return refuse(`The wholesaler does not sell "${said}". It sells ${items.map(({ name }) => name).join(", ")}. Nothing changed.`);
+      }
+      read.push({ item: item.id, cases });
+    }
+    return { ok: true, lines: read, by: day.date };
+  }
+
   /** Replace the visitor's list and latest day. */
   setList({ lines, by = this.by }) {
     const locked = this.locked();

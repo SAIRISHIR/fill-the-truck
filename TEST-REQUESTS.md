@@ -1,8 +1,24 @@
 # Test with a real AI model
 
-Twelve requests to type into the chat on the main site, with what should happen. Everything so far was tested with a scripted model, so this is the first real one.
+Twelve requests to type into the chat on the main site, with what should happen. So far only a scripted model and one very small real one have been tried, so your model is the first fair test.
 
 The amounts were worked out by running the site's own code. The dates are right if you run this by 29 December 2026. After that the wholesaler's days move on by a week or more, but the weekdays and amounts stay the same.
+
+## The quick way
+
+A script can type all twelve requests and check the results for you. It needs Chrome, and takes a few minutes. With the site running (`npm start`), enter these in PowerShell, in this folder:
+
+```powershell
+$env:MODEL_KEY = Read-Host "Paste your key"
+```
+
+```powershell
+$env:MODEL_URL = "https://api.otari.ai/api/v1"; $env:MODEL = "alibaba/qwen3.8-flash"; $env:RUNS = "3"; npm run test:model
+```
+
+That address is for Mozilla Otari. For another provider, change the address and the model's name. The key goes only to the page, and disappears when you close the window. Read the replies it prints too: the script catches clear mistakes, not odd wording.
+
+To do it by hand instead, follow the rest of this page.
 
 ## Before you start
 

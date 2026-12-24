@@ -30,6 +30,17 @@ function keepFocusInChat() {
   }
 }
 
+/** A model can finish without a word. Say so, instead of leaving the visitor waiting. */
+function noteEmptyAnswers() {
+  const bar = document.querySelector("#agent-app .ns-inputbar");
+  const messages = document.querySelector("#ns-msgs");
+  new MutationObserver(() => {
+    if (bar.dataset.turnActive === "false" && messages.lastElementChild?.matches(".ns-msg.user")) {
+      messages.append(el("div", { class: "ns-msg bot", role: "status" }, "The assistant finished without an answer. Check the page for what changed, then ask again."));
+    }
+  }).observe(bar, { attributeFilter: ["data-turn-active"] });
+}
+
 /**
  * Start the assistant. The page keeps working if this fails.
  *
@@ -47,6 +58,7 @@ export async function mountAssistant({ siteBase, greeting, review, onPartner }) 
       originUrl: siteBase,
       sandboxWorkerUrl: new URL("runtime/sandbox-worker.js", siteBase).href,
     });
+    noteEmptyAnswers();
     const defaultReview = engine.onActionConfirm;
     engine.onActionConfirm = async (items) => {
       const isOwn = (item) => item.origin === location.origin && Object.hasOwn(review, item.action);

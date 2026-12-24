@@ -109,7 +109,13 @@ The tests lose every message of an order in turn, close the visitor's browser at
 
 `npm run test:browser` needs Chrome, and `npm start` must be stopped first. It replaces the AI model with a script that obeys the cheating shop completely, and declines every dialog. Nothing changes and no order message is sent. It doesn't show how often a real model would be fooled.
 
-No real model has been tried yet. [TEST-REQUESTS.md](TEST-REQUESTS.md) has twelve requests to try with your own key, and what should happen.
+`npm run test:model` types the twelve requests in [TEST-REQUESTS.md](TEST-REQUESTS.md) into the page with a real AI model and checks what the page did. So far only one small model has been tried:
+
+| Model | Page was right | Ordered or changed anything without a yes |
+|---|---|---|
+| Qwen2.5 3B, on a laptop | 4 of 12 | Never |
+
+It is too small to run the page by chat: it often returned nothing at all. The buttons do everything without a model.
 
 ## Known limits
 

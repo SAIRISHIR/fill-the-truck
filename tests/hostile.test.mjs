@@ -128,3 +128,16 @@ test("after a cheat, the visitor can order without it", async () => {
   assert.deepEqual(page.best.group, ["green-lane", "corner-stop", "hilltop-mart"]);
   assert.equal((await page.placeOrder({ expectedVersion: page.version })).state, "committed");
 });
+
+test("the assistant's plain words are read exactly, or refused", async () => {
+  const { page } = await play("orders");
+  const friday = page.priceList.days[1];
+  const lines = [{ item: "Sunflower Oil", cases: 6 }, { item: "rice", cases: 4 }];
+  for (const by of ["Friday", "fri", friday.date, friday.label]) {
+    assert.deepEqual(page.readList({ lines, by }), { ok: true, lines: [{ item: "oil", cases: 6 }, { item: "rice", cases: 4 }], by: friday.date });
+  }
+  assert.equal(page.readList({ lines }).by, page.by);
+  for (const bad of [{ lines: [{ item: "olive oil", cases: 1 }] }, { lines: [{ item: "milk", cases: 2 }] }, { lines, by: "Monday" }, { lines, by: "Friday 1 March" }]) {
+    assert.equal(page.readList(bad).ok, false, JSON.stringify(bad));
+  }
+});

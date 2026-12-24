@@ -275,13 +275,12 @@ export class View {
 
   /** For a list change the assistant wants after another site has spoken in the chat. */
   static listDialog(page, { lines, by }) {
-    const known = lines.filter((line) => page.item(line.item));
     return {
       title: "Change your list?",
       sentence: "Another site has answered in this chat, and its words could mislead the assistant. Check that you asked for this.",
       details: {
-        "New list": known.map((line) => `${line.cases} × ${page.item(line.item).name}`).join(", ") || "Empty",
-        "You would pay": money(known.reduce((sum, line) => sum + line.cases * page.item(line.item).price, 0)),
+        "New list": lines.map((line) => `${line.cases} × ${page.item(line.item).name}`).join(", ") || "Empty",
+        "You would pay": money(lines.reduce((sum, line) => sum + line.cases * page.item(line.item).price, 0)),
         "Deliver by": page.dayLabel(by),
       },
       confirm: "Change my list",

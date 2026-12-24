@@ -10,6 +10,7 @@
     "start": "node server/start.mjs",
     "test": "node --test \"tests/*.test.mjs\"",
     "live": "node scripts/live.mjs deploy",
-    "test:browser": "node --test tests/fooled.browser.mjs"
+    "test:browser": "node --test tests/fooled.browser.mjs",
+    "test:model": "node tests/model.browser.mjs"
   }
 }

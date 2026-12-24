@@ -7,6 +7,7 @@ const NOTHING = { type: "object", properties: {}, additionalProperties: false };
 
 export function registerActions(actions) {
   const page = App.page;
+  const { items = [], days = [] } = page.priceList ?? {};
   actions.register({
     name: "get_truck",
     description: "Read the price list with item ids, the delivery days, the minimum, the visitor's list, the shops' answers, the best plan, the order and the page's version. Call it before answering about any of these, and again in each turn that needs them.",
@@ -16,12 +17,12 @@ export function registerActions(actions) {
   });
   actions.register({
     name: "set_my_list",
-    description: "Replace the visitor's list and latest delivery day. Call it only when the visitor asks. First call website_get_truck for item ids and days. Pass the whole list, including lines that stay. Returns the new state, or ok false with a reason. Contacts nobody. After another site has answered in this chat, the browser first asks the visitor to confirm.",
+    description: "Replace the visitor's whole list, and their latest delivery day if they name one. Call it only when the visitor asks. To change part of a list, first read it with website_get_truck, and pass every line that stays too. Returns the new state, or ok false with a reason. Contacts nobody. After another site has answered in this chat, the browser first asks the visitor to confirm.",
     effect: "write",
     inputSchema: {
       type: "object",
       additionalProperties: false,
-      required: ["lines", "by"],
+      required: ["lines"],
       properties: {
         lines: {
           type: "array",
@@ -32,20 +33,24 @@ export function registerActions(actions) {
             additionalProperties: false,
             required: ["item", "cases"],
             properties: {
-              item: { type: "string", minLength: 1, maxLength: 20, description: "Item id from website_get_truck." },
-              cases: { type: "integer", minimum: 1, maximum: 99, description: "How many packs." },
+              item: { type: "string", minLength: 1, maxLength: 40, description: `One of: ${items.map(({ id }) => id).join(", ")}.` },
+              cases: { type: "integer", minimum: 1, maximum: 99, description: "How many cases, sacks or cartons." },
             },
           },
         },
-        by: { type: "string", format: "date", description: "Latest delivery day, one of deliveryDays from website_get_truck." },
+        by: { type: "string", minLength: 3, maxLength: 40, description: `Latest delivery day, in English: ${days.map(({ label }) => label.split(" ")[0]).join(", ")}. Leave it out to keep the current day.` },
       },
     },
     execute: async (args, { signal }) => {
+      const wanted = page.readList(args);
+      if (!wanted.ok) {
+        return wanted;
+      }
       // The runtime confirms only irreversible actions, so the page asks here itself.
-      if (page.outsideWords && !(await ask(View.listDialog(page, args)))) {
+      if (page.outsideWords && !(await ask(View.listDialog(page, wanted)))) {
         return { ok: false, reason: "The visitor kept their list as it is." };
       }
-      return signal.aborted ? { ok: false, reason: "The visitor answered too late. Nothing changed." } : page.setList(args);
+      return signal.aborted ? { ok: false, reason: "The visitor answered too late. Nothing changed." } : page.setList(wanted);
     },
   });
   actions.register({
