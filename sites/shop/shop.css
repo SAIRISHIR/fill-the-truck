@@ -9,7 +9,7 @@ section > h2 { margin-bottom: 10px; }
 fieldset { border: 0; padding: 0; margin: 0 0 24px; }
 legend { font: 600 1.2rem var(--sign); padding: 0; margin-bottom: 8px; }
 .needs { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 32px; }
-.needs label { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.needs label { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); }
 .needs small { display: block; color: var(--soft); }
 .choices { display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .pair { display: flex; flex-wrap: wrap; gap: 16px 40px; margin-bottom: 20px; }

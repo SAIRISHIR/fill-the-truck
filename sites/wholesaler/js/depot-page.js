@@ -1,8 +1,10 @@
 // The wholesaler's page: its public price list, and this practice room's shared orders.
 import { reasonText } from "../kit/reasons.js";
 import { el, get, money, newRoom } from "../shared/api.js";
+import { fillTruck, picture } from "../shared/truck.js";
 
 const SHOP_NAMES = {{SHOP_NAMES_JSON}};
+const SHOP_COLORS = {{SHOP_COLORS_JSON}};
 const $ = (selector) => document.querySelector(selector);
 
 /** The facts anybody may have. The page's assistant and the bridge both use this. */
@@ -42,7 +44,7 @@ class DepotPage {
   renderPrices() {
     const { minimum, days, items } = this.list;
     $("#terms").textContent = `Next runs: ${days.map((day) => day.label).join(", ")}. We load the truck once the whole order comes to ${money(minimum)}.`;
-    $("#prices").replaceChildren(...items.map((item) => el("tr", {}, el("td", {}, item.name), el("td", {}, item.pack), el("td", {}, money(item.price)))));
+    $("#prices").replaceChildren(...items.map((item) => el("tr", {}, el("td", {}, picture(item.id), " ", item.name), el("td", {}, item.pack), el("td", {}, money(item.price)))));
   }
 
   async refresh() {
@@ -60,6 +62,20 @@ class DepotPage {
 
   itemName(id) {
     return this.list.items.find((item) => item.id === id)?.name ?? id;
+  }
+
+  /** The loaded truck, with every shop's goods in it. The wholesaler is the one site that knows them all. */
+  drawTruck(order) {
+    const price = (id) => this.list.items.find((item) => item.id === id)?.price ?? 0;
+    const load = el("div", { class: "load" });
+    const parts = order.loads.map(({ shop, lines }) => ({
+      id: shop ?? "first", color: SHOP_COLORS[shop] ?? "#22409a", firm: true, lines, amount: lines.reduce((sum, line) => sum + line.cases * price(line.item), 0),
+    }));
+    // It is drawn once it is on the page and has a size, and again when that size changes.
+    new ResizeObserver(() => fillTruck(load, parts, order.total * 1.02)).observe(load);
+    return el("div", { class: "truck", "aria-hidden": "true" }, el("div", { class: "bed" }, load),
+      el("div", { class: "cab" }, el("i", { class: "window" }), el("i", { class: "lamp" })),
+      el("i", { class: "wheel w1" }), el("i", { class: "wheel w2" }), el("i", { class: "wheel w3" }));
   }
 
   /** An order as the page and the assistant show it. */
@@ -92,9 +108,12 @@ class DepotPage {
         el("h3", {}, title),
         el("p", {}, order.state === "open" ? `${order.agreed} of ${order.shops} shops have agreed to ${order.total} for ${order.day}.`
           : order.state === "committed" ? `${order.shops} shops, ${order.total} in all.` : order.reason),
+        order.loads.length ? this.drawTruck(raw) : null,
         order.loads.length ? el("table", { class: "load-list" },
           el("thead", {}, el("tr", {}, el("th", { scope: "col" }, "Shop"), el("th", { scope: "col" }, "What to load"))),
-          el("tbody", {}, order.loads.map((load) => el("tr", {}, el("td", {}, load.shop), el("td", {}, load.items))))) : null);
+          el("tbody", {}, raw.loads.map(({ shop, lines }, index) => el("tr", {},
+            el("td", {}, el("i", { class: "swatch", style: `--shop:${SHOP_COLORS[shop] ?? "#22409a"}` }), order.loads[index].shop),
+            el("td", {}, lines.map((line) => el("span", { class: "load-item" }, picture(line.item), ` ${line.cases} × ${this.itemName(line.item)}`))))))) : null);
     }));
   }
 

@@ -1,6 +1,6 @@
 // The sample wholesaler: an invented price list, minimum order and delivery days.
 const ITEMS = [
-  { id: "oil", name: "Sunflower oil", pack: "case of 12 one-litre bottles", price: 1620 },
+  { id: "oil", name: "Sunflower oil", pack: "case of 12 one-litre tins", price: 1620 },
   { id: "rice", name: "Rice", pack: "25 kg sack", price: 1350 },
   { id: "flour", name: "Wheat flour", pack: "30 kg sack", price: 1080 },
   { id: "sugar", name: "Sugar", pack: "50 kg sack", price: 2150 },

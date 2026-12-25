@@ -97,6 +97,7 @@ await rm(DIST, { recursive: true, force: true });
 const partners = [...config.shops, config.wholesaler, config.trickster];
 const partnerTools = partners.map((site) => `${site.origin}/${site.network}`);
 const shopNames = JSON.stringify(Object.fromEntries([...config.shops, config.trickster].map((shop) => [shop.id, shop.name])));
+const shopColors = JSON.stringify(Object.fromEntries([...config.shops, config.trickster].map((shop) => [shop.id, shop.color])));
 const reports = await Promise.all([
   buildSite({
     out: path.join(DIST, "host"),
@@ -122,7 +123,7 @@ const reports = await Promise.all([
     network: config.wholesaler.network,
     values: {
       NAME: config.wholesaler.name, BLURB: config.wholesaler.blurb, COLOR: config.wholesaler.color,
-      NETWORK: config.wholesaler.network, HOST_ORIGIN: config.host.origin, SHOP_NAMES_JSON: shopNames,
+      NETWORK: config.wholesaler.network, HOST_ORIGIN: config.host.origin, SHOP_NAMES_JSON: shopNames, SHOP_COLORS_JSON: shopColors,
     },
     describe: {
       brand: config.wholesaler.name, frontMan: `${config.wholesaler.network}_assistant`, color: config.wholesaler.color,

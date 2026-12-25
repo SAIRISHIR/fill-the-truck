@@ -2,6 +2,7 @@
 import { reasonText } from "../kit/reasons.js";
 import { ask } from "../shared/assistant.js";
 import { el, money } from "../shared/api.js";
+import { fillTruck, picture } from "../shared/truck.js";
 
 const listed = new Intl.ListFormat("en-GB");
 const either = new Intl.ListFormat("en-GB", { type: "disjunction" });
@@ -29,12 +30,14 @@ export class View {
     const { page } = this;
     $("#pitch").textContent = `The wholesaler won't drive out for less than ${money(page.priceList.minimum)}. Order with the shops nearby: either everyone agrees, or nobody owes anything.`;
     $("#items").replaceChildren(...page.priceList.items.map((item) => el("label", {},
+      picture(item.id) ?? el("span"),
       el("span", {}, item.name, el("small", {}, `${item.pack}, ${money(item.price)}`)),
       el("input", { type: "number", min: "0", max: "99", "data-item": item.id }))));
     $("#by").replaceChildren(...page.priceList.days.map((day) => el("option", { value: day.date }, day.label)));
     $("#list-form").addEventListener("submit", (event) => event.preventDefault());
     $("#list-form").addEventListener("change", () => this.saveList());
     page.onChange(() => this.render());
+    new ResizeObserver(() => this.renderTruck()).observe($("#load"));
     this.render();
   }
 
@@ -81,7 +84,7 @@ export class View {
     const { order, best } = page;
     const released = order?.state === "released";
     const own = order ? order.own : page.own();
-    const parts = [{ id: "you", name: "Your shop", color: "#22409a", amount: own, firm: true }];
+    const parts = [{ id: "you", name: "Your shop", color: "#22409a", amount: own, firm: true, lines: page.list }];
     const others = released ? {} : order ? order.amounts : Object.fromEntries((best?.members ?? []).map((m) => [m.id, m.amount]));
     for (const shop of page.shops) {
       if (others?.[shop.id]) {
@@ -91,23 +94,8 @@ export class View {
     const { minimum } = page.priceList;
     const total = parts.reduce((sum, part) => sum + part.amount, 0);
     const scale = Math.max(minimum * 1.12, total * 1.02);
-    const load = $("#load");
-    for (const part of [...load.children]) {
-      if (!parts.some((entry) => entry.id === part.dataset.id)) {
-        part.remove();
-      }
-    }
-    for (const part of parts) {
-      let crates = load.querySelector(`[data-id="${part.id}"]`);
-      if (!crates) {
-        crates = el("div", { "data-id": part.id, style: `--shop:${part.color};width:0` });
-        load.append(crates);
-        crates.getBoundingClientRect();
-      }
-      crates.className = part.firm ? "crates" : "crates offered";
-      crates.style.width = `${(part.amount / scale) * 100}%`;
-      crates.style.borderRightWidth = part.amount ? "" : "0";
-    }
+    fillTruck($("#load"), parts, scale);
+    $("#load-note").hidden = parts.length < 2;
     $("#minimum").style.left = `${(minimum / scale) * 100}%`;
     $("#minimum-text").textContent = `Minimum ${money(minimum)}`;
     const full = Math.floor((total / minimum) * 100);

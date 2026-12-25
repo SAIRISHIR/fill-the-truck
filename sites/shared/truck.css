@@ -1,0 +1,28 @@
+/* The truck: its bed is the progress bar. */
+.truck { position: relative; display: flex; align-items: flex-end; padding-bottom: 50px; border-bottom: 14px solid var(--road); }
+.bed { position: relative; flex: 1; min-width: 0; height: clamp(150px, 21vw, 236px); border: 5px solid var(--ink); border-top-width: 0; background: linear-gradient(var(--road), var(--road)) 0 100% / 100% 38% no-repeat; }
+.load { position: absolute; inset: 0; display: flex; align-items: flex-end; }
+/* One shop's share. Its goods stack from the floor up. */
+.share { min-width: 0; height: 100%; padding: 0 3px; overflow: hidden; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; justify-content: center;
+  border-bottom: 7px solid var(--shop); border-right: 2px solid var(--paper); transition: width .6s cubic-bezier(.2, .8, .3, 1); }
+.share > * { flex: none; width: var(--pack); height: var(--pack); animation: load-pack .35s cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes load-pack { from { transform: translateY(-24px); opacity: 0; } }
+.closed-box { border: 2px solid var(--ink); border-radius: 3px; background: linear-gradient(90deg, transparent 38%, rgb(255 255 255 / .55) 38% 62%, transparent 62%) var(--shop); }
+/* Offered but not yet agreed. */
+.offered > * { opacity: .42; }
+.offered { border-bottom-color: color-mix(in srgb, var(--shop) 42%, white); }
+.cab { position: relative; flex: 0 0 clamp(70px, 12vw, 130px); height: clamp(90px, 14vw, 150px); background: var(--signal); border: 5px solid var(--ink); border-left: 0; border-radius: 0 26px 6px 0; }
+.window { position: absolute; top: 14%; right: 10%; width: 52%; height: 36%; background: #dff0ff; border: 4px solid var(--ink); border-radius: 0 14px 0 0; }
+.lamp { position: absolute; right: -4px; bottom: 16%; width: 10px; height: 18px; background: #fff; border: 3px solid var(--ink); }
+.wheel { position: absolute; bottom: 0; width: 60px; height: 60px; border-radius: 50%; background: var(--paper); border: 17px solid var(--ink); }
+.w1 { left: 8%; } .w2 { left: calc(8% + 70px); } .w3 { right: clamp(10px, 3vw, 36px); }
+.goods { vertical-align: middle; }
+@media (max-width: 820px) {
+  .wheel { width: 40px; height: 40px; border-width: 12px; }
+  .w2 { left: calc(8% + 46px); }
+  .truck { padding-bottom: 33px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .share { transition: none; }
+  .share > * { animation: none; }
+}

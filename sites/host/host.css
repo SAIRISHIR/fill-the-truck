@@ -2,23 +2,8 @@
 .intro { padding: 44px 0 20px; }
 .intro p { font-size: 1.25rem; margin-top: 14px; max-width: 58ch; }
 
-/* The truck: its bed is the progress bar. */
-.truck { position: relative; display: flex; align-items: flex-end; padding-bottom: 34px; border-bottom: 14px solid var(--road); }
-.bed { position: relative; flex: 1; height: clamp(120px, 20vw, 210px); border: 5px solid var(--ink); border-top-width: 0; background: linear-gradient(var(--road), var(--road)) 0 100% / 100% 38% no-repeat; }
-.load { position: absolute; inset: 0; display: flex; align-items: flex-end; }
-.crates { height: 88%; min-width: 0; transition: width .6s cubic-bezier(.2, .8, .3, 1);
-  background-color: var(--shop); border-right: 3px solid var(--paper);
-  background-image: linear-gradient(90deg, rgb(255 255 255 / .85) 3px, transparent 3px), linear-gradient(rgb(255 255 255 / .85) 3px, transparent 3px);
-  background-size: 34px 100%, 100% 33.34%; }
-/* Offered but not yet agreed: outlined crates. */
-.crates.offered { background-color: color-mix(in srgb, var(--shop) 38%, white); }
 .minimum { position: absolute; top: -34px; bottom: 0; border-left: 4px dashed var(--ink); }
 .minimum span { position: absolute; right: 10px; top: 0; white-space: nowrap; font: 600 1rem/1 var(--sign); }
-.cab { position: relative; flex: 0 0 clamp(70px, 12vw, 130px); height: clamp(90px, 14vw, 150px); background: var(--signal); border: 5px solid var(--ink); border-left: 0; border-radius: 0 26px 6px 0; }
-.window { position: absolute; top: 14%; right: 10%; width: 52%; height: 36%; background: #dff0ff; border: 4px solid var(--ink); border-radius: 0 14px 0 0; }
-.lamp { position: absolute; right: -4px; bottom: 16%; width: 10px; height: 18px; background: #fff; border: 3px solid var(--ink); }
-.wheel { position: absolute; bottom: 0; width: 60px; height: 60px; border-radius: 50%; background: var(--paper); border: 17px solid var(--ink); }
-.w1 { left: 8%; } .w2 { left: calc(8% + 70px); } .w3 { right: clamp(10px, 3vw, 36px); }
 .truck.left .load, .truck.left .bed, .truck.left .cab, .truck.left .wheel { animation: drive 1.5s ease-in-out; }
 @keyframes drive { 0%, 100% { transform: none; } 30% { transform: translateX(-6px); } 65% { transform: translateX(16px); } }
 .yard { margin: 34px 0 48px; }
@@ -26,9 +11,10 @@
 .legend { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 26px; }
 .legend li::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; background: var(--shop); }
 
+.load-note { margin-top: 10px; }
 .work { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
 .items { margin: 14px 0; }
-.items label { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.items label { display: grid; grid-template-columns: 40px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .items small { display: block; color: var(--soft); }
 .by { font-weight: 600; }
 .shops { margin: 14px 0 8px; }
@@ -48,11 +34,7 @@ tr.works td { font-weight: 700; }
 
 @media (max-width: 820px) {
   .work { grid-template-columns: minmax(0, 1fr); gap: 40px; }
-  .wheel { width: 40px; height: 40px; border-width: 12px; }
-  .w2 { left: calc(8% + 46px); }
-  .truck { padding-bottom: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .crates { transition: none; }
   .truck.left * { animation: none !important; }
 }

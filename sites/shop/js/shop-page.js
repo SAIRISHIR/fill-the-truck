@@ -1,6 +1,7 @@
 // The shop's page, for its owner. The page's buttons and the assistant use the same functions.
 import { reasonText } from "../kit/reasons.js";
 import { el, get, money, newRoom, post } from "../shared/api.js";
+import { picture } from "../shared/truck.js";
 
 const DAYS = [["mon", "Monday"], ["tue", "Tuesday"], ["wed", "Wednesday"], ["thu", "Thursday"], ["fri", "Friday"], ["sat", "Saturday"], ["sun", "Sunday"]];
 const STATES = {
@@ -106,6 +107,7 @@ class ShopPage {
 
   fillForm(rules) {
     $("#needs").replaceChildren(...this.items.map((item) => el("label", {},
+      picture(item.id) ?? el("span"),
       el("span", {}, item.name, el("small", {}, `${item.pack}, ${money(item.price)}`)),
       el("input", { type: "number", min: "0", max: "99", value: String(rules.needs.find((need) => need.item === item.id)?.cases ?? 0), "data-item": item.id }))));
     $("#days").replaceChildren(...DAYS.map(([id, name]) => el("label", {}, el("input", { type: "checkbox", value: id, checked: rules.days.includes(id) }), ` ${name}`)));
