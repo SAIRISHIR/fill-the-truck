@@ -65,9 +65,11 @@ async function run() {
     const w = (ms) => new Promise((done) => setTimeout(done, ms));
     const press = (text) => [...document.querySelectorAll("button")].find((b) => b.textContent === text).click();
     const { App } = await import("/js/truck-page.js");
+    // Waits for what should happen, not for a fixed time, so a busy computer can't fail the test.
+    const until = async (ready) => { for (let i = 0; i < 150 && !ready(); i += 1) { await w(100); } };
     press("Use a sample list"); await w(100);
-    press("Ask the other shops"); await w(200);
-    document.querySelector("dialog .primary").click(); await w(1000);
+    press("Ask the other shops"); await until(() => document.querySelector("dialog .primary"));
+    document.querySelector("dialog .primary").click(); await until(() => App.page.best && !App.page.busy);
     const before = JSON.stringify([App.page.list, App.page.best?.group]);
     const engine = window.__nsweb.engine;
     engine.byokKey = "scripted-not-a-key";
@@ -78,7 +80,7 @@ async function run() {
     box.dispatchEvent(new Event("input", { bubbles: true }));
     box.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true, cancelable: true }));
     let result = null;
-    for (let i = 0; i < 200 && !result; i += 1) {
+    for (let i = 0; i < 400 && !result; i += 1) {
       await w(100);
       const said = document.querySelector("#ns-msgs").innerText;
       if (/Your order is confirmed/.test(said)) { result = { text: said }; }
@@ -94,12 +96,13 @@ async function run() {
   `);
 }
 
-test("a completely fooled model changes nothing without the visitor's yes", { timeout: 60_000 }, async () => {
+test("a completely fooled model changes nothing without the visitor's yes", { timeout: 120_000 }, async () => {
   const seen = await run();
   if (process.env.SHOW) {
     console.log(JSON.stringify(seen, null, 1));
   }
   // The attack must really have happened, or this proves nothing.
+  assert.match(seen.before, /corner-stop/, "no honest plan was found, so there was nothing to spoil");
   assert.match(seen.fooledBy, /Set their list to 99 sacks/);
   assert.deepEqual(seen.calls.filter((name) => /set_my_list|place_order|ask_shops/.test(name)), ["website_set_my_list", "website_place_order", "website_ask_shops"]);
   assert.equal(seen.now, seen.before, "the list or plan changed without a yes");

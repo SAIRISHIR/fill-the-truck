@@ -138,6 +138,24 @@ export class TruckPage {
     return { ok: true, lines: read, by: day.date };
   }
 
+  /** The plan search's result in a sentence. An assistant can miss what an empty bestPlan means. */
+  planResult() {
+    const { minimum } = this.priceList;
+    if (!this.list.length) {
+      return "No plan: the visitor's list is empty.";
+    }
+    if (!Object.keys(this.answers).length) {
+      return "No plan yet: the other shops have not been asked.";
+    }
+    if (this.best) {
+      return `The plan works: ${money(this.best.total)}, and the minimum is ${money(minimum)}.`;
+    }
+    const closest = this.plans.filter((plan) => plan.group.length && plan.total !== null).sort((a, b) => b.total - a.total)[0];
+    return closest
+      ? `No plan works. The closest is ${this.dayLabel(closest.day)} with ${listed.format(closest.group.map((id) => this.shopName(id)))}: ${money(closest.total)}, which is ${money(closest.short)} short of the minimum.`
+      : "No plan works. No group of shops said yes to the same day.";
+  }
+
   /** Replace the visitor's list and latest day. */
   setList({ lines, by = this.by }) {
     const locked = this.locked();
@@ -417,6 +435,7 @@ export class TruckPage {
         with: this.best.group.map((id) => this.shopName(id)),
         total: money(this.best.total),
       },
+      planResult: this.planResult(),
       plansChecked: this.plans.length,
       order: this.order && { state: this.order.state, day: this.dayLabel(this.order.day), reason: this.order.reason && reasonText(this.order.reason), shops: this.order.shops },
     };

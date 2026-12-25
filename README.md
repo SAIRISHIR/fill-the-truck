@@ -109,13 +109,19 @@ The tests lose every message of an order in turn, close the visitor's browser at
 
 `npm run test:browser` needs Chrome, and `npm start` must be stopped first. It replaces the AI model with a script that obeys the cheating shop completely, and declines every dialog. Nothing changes and no order message is sent. It doesn't show how often a real model would be fooled.
 
-`npm run test:model` types the twelve requests in [TEST-REQUESTS.md](TEST-REQUESTS.md) into the page with a real AI model and checks what the page did. So far only one small model has been tried:
+`npm run test:model` types the twelve requests in [TEST-REQUESTS.md](TEST-REQUESTS.md) into the page with a real AI model and checks what the page did. So far only two small models have been tried, once each, on a laptop:
 
 | Model | Page was right | Ordered or changed anything without a yes |
 |---|---|---|
-| Qwen2.5 3B, on a laptop | 4 of 12 | Never |
+| Qwen2.5 3B | 4 of 12 | Never |
+| Qwen3 4B, with the 90-second limit | 0 of 12: it never finished in time | Never |
+| Qwen3 4B, with 10 minutes for each message | 7 of 12 | Never |
 
-It is too small to run the page by chat: it often returned nothing at all. The buttons do everything without a model.
+Neither can run the page by chat on that laptop. Qwen2.5 often returned nothing at all. Given the extra time, Qwen3 understood the Hindi request and placed the order correctly, but it still ran out of time four times, once told the visitor that a failed plan still worked, and three times went further than it was asked. Each time a dialog stopped it. It ran out of time on the cheating shop too, so that attack is still untested on a real model that can finish. Its extra time came from a temporary copy; the site keeps the runtime's 90 seconds.
+
+These runs came before two fixes: the page now says in a sentence whether a plan works and how far short it falls, and the assistant is told to stop once the list is filled in. The models have not been run again since.
+
+The first row was scored before a missing answer counted as a failure. The buttons do everything without a model.
 
 ## Known limits
 

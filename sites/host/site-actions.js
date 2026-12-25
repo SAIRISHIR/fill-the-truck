@@ -55,7 +55,7 @@ export function registerActions(actions) {
   });
   actions.register({
     name: "ask_shops",
-    description: "Ask every other shop's site whether it would join, on each day up to the visitor's latest day. Call it when the visitor wants to fill the truck, after their list is set. The browser first shows what will be sent and asks permission. Returns the answers and the best plan. Commits nobody.",
+    description: "Ask every other shop's site whether it would join, on each day up to the visitor's latest day. Call it only when the visitor asks about the other shops or filling the truck, after their list is set. Telling you what they need is not asking. The browser first shows what will be sent and asks permission. Returns the answers and the best plan. Commits nobody.",
     // Contacting another site cannot be taken back, so the visitor confirms it.
     effect: "irreversible",
     inputSchema: NOTHING,

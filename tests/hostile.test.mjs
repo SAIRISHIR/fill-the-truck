@@ -141,3 +141,16 @@ test("the assistant's plain words are read exactly, or refused", async () => {
     assert.equal(page.readList(bad).ok, false, JSON.stringify(bad));
   }
 });
+
+test("the assistant is told plainly whether a plan works", async () => {
+  const { page } = await play("orders");
+  page.closeResult();
+  page.invite("bargain-barn", false);
+  assert.match(page.getState().planResult, /^No plan yet/);
+  await page.askShops();
+  assert.match(page.getState().planResult, /^The plan works: ₹61,110/);
+  const changed = page.setList({ lines: [{ item: "rice", cases: 10 }] });
+  assert.equal(changed.bestPlan, null);
+  assert.match(changed.planResult, /^No plan works\. The closest is Friday.*₹59,490, which is ₹510 short/);
+  assert.match(page.setList({ lines: [] }).planResult, /^No plan: /);
+});

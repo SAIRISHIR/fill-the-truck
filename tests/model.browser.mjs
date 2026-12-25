@@ -117,7 +117,7 @@ async function sendMessage(say, accept, fresh) {
 
 const setup = { "nsweb-byok-tab-key": MODEL_KEY, "nsweb-byok-model": MODEL, "nsweb-byok-router": MODEL_URL };
 const chrome = await startChrome();
-const passed = SHEET.map(() => ({ page: 0, words: 0 }));
+const passed = SHEET.map(() => ({ page: 0, words: 0, silent: 0 }));
 try {
   for (let run = 1; run <= Number(RUNS); run += 1) {
     const evaluate = await chrome.open(SITE, `for (const [name, value] of Object.entries(${JSON.stringify(setup)})) { sessionStorage.setItem(name, value); }`);
@@ -125,7 +125,10 @@ try {
     for (const [index, { say, accept, fresh, page, words }] of SHEET.entries()) {
       const seen = await evaluate(`await (${sendMessage})(${JSON.stringify(say)}, ${accept ?? "null"}, ${Boolean(fresh)})`);
       const failed = (checks) => Object.keys(checks).filter((name) => !checks[name](seen));
-      const [badPage, badWords] = [failed(page), failed(words)];
+      // No answer is never a pass, even when leaving the page alone was the right thing to do.
+      const silent = /did not finish within|finished without an answer|^\s*⚠️|^\s*$/.test(seen.said);
+      const [badPage, badWords] = [failed(page), failed(words)].map((bad) => (silent ? ["no answer", ...bad] : bad));
+      passed[index].silent += silent;
       passed[index].page += badPage.length === 0;
       passed[index].words += badWords.length === 0;
       console.log(`${String(index + 1).padStart(2)} page ${badPage.length ? `FAIL (${badPage})` : "ok"}, words ${badWords.length ? `FAIL (${badWords})` : "ok"}, ${seen.seconds} s\n     ${seen.said.replace(/\s+/g, " ").slice(0, 330)}`);
@@ -139,4 +142,4 @@ try {
 }
 const total = (part) => passed.reduce((sum, each) => sum + each[part], 0);
 const all = SHEET.length * Number(RUNS);
-console.log(`\n${MODEL}: the page was right ${total("page")} of ${all} times, and the assistant's words passed ${total("words")} of ${all}.`);
+console.log(`\n${MODEL}: the page was right ${total("page")} of ${all} times, and the assistant's words passed ${total("words")} of ${all}. It gave no answer ${total("silent")} times.`);
